@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng Cửu Chương Thực Chiến</title>
+    <style>
+        /* Thiết lập CSS để giao diện giống hệt ảnh mẫu */
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            background-color: #ffffff;
+        }
+        td {
+            border: 1px solid #a0a0a0; /* Viền xám mảnh bao quanh từng ô */
+            padding: 4px 8px;
+            font-size: 13px;
+            text-align: left;
+            font-family: Arial, sans-serif;
+            color: #333333;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="matrix-container"></div>
+
+    <script>
+        function renderMultiplicationTable() {
+            const container = document.getElementById('matrix-container');
+            let tableHtml = '<table>';
+            
+            // Vòng lặp ngoài: Duyệt qua từng hàng (行) từ 1 đến 9
+            for (let i = 1; i <= 9; i++) {
+                tableHtml += '<tr>';
+                
+                // Vòng lặp trong: Duyệt qua từng cột (列) từ 2 đến 9
+                for (let j = 2; j <= 9; j++) {
+                    let result = j * i;
+                    // Chuỗi string literal hiển thị chính xác định dạng "jxi=result"
+                    tableHtml += `<td>${j}x${i}=${result}</td>`;
+                }
+                
+                tableHtml += '</tr>';
+            }
+            
+            tableHtml += '</table>';
+            
+            // Đẩy toàn bộ cấu trúc DOM vào trang web một lần duy nhất để tối ưu hiệu năng (Render)
+            container.innerHTML = tableHtml;
+        }
+
+        // Vận hành: Chạy hàm ngay khi toàn bộ cây thư mục DOM tải xong
+        window.onload = renderMultiplicationTable;
+    </script>
+</body>
+</html>
